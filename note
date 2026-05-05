@@ -1,0 +1,141 @@
+<?php
+session_start();
+require_once "database.php";
+$db = new Database();
+
+// 1. Lấy danh sách loại để hiển thị menu hoặc lọc (nếu cần)
+$sql_loai = "SELECT * FROM loaiqa";
+$dsloai = $db->select($sql_loai);
+
+// 2. Xử lý lọc theo loại (giống logic shop cũ của bạn)
+$maloai = isset($_GET['loai']) ? $_GET['loai'] : "";
+
+if ($maloai != "") {
+    // Nếu có chọn loại, lọc theo maLoaiQuanAo
+    $sqlsach = "SELECT * FROM quanao WHERE maLoaiQuanAo = ?";
+    $dssach = $db->select($sqlsach, [$maloai]);
+} else {
+    // Nếu không, hiện tất cả sản phẩm
+    $sqlsach = "SELECT * FROM quanao";
+    $dssach = $db->select($sqlsach);
+}
+
+// 3. Xử lý logout
+if (isset($_GET['logout'])) {
+    unset($_SESSION['user']);
+    header('Location: index.php');
+    exit;
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link href="https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700" rel="stylesheet">
+    <title>Aura Shop - Quần Áo Thời Trang</title>
+
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/fontawesome.css">
+    <link rel="stylesheet" href="assets/css/tooplate-main.css">
+    <link rel="stylesheet" href="assets/css/owl.css">
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark static-top">
+      <div class="container">
+        <a class="navbar-brand" href="index.php"><img src="assets/images/header-logo.png" alt=""></a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarResponsive">
+          <ul class="navbar-nav ml-auto">
+            <li class="nav-item active"><a class="nav-link" href="index.php">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="products.php">Products</a></li>
+            
+            <?php if(isset($_SESSION['user'])): ?>
+                <li class="nav-item"><a class="nav-link" href="#">Chào, <?= $_SESSION['user']['tenDangNhap'] ?></a></li>
+                <li class="nav-item"><a class="nav-link" href="index.php?logout=1">Logout</a></li>
+            <?php else: ?>
+                <li class="nav-item"><a class="nav-link" href="login.php">Login</a></li>
+            <?php endif; ?>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="banner">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="caption">
+              <h2>AURA FASHION</h2>
+              <div class="line-dec"></div>
+              <p>Chào mừng bạn đến với shop quần áo <strong>Aura</strong>. Khám phá bộ sưu tập mới nhất với hơn 20 mẫu thiết kế độc đáo.</p>
+              <div class="main-button"><a href="#featured">Mua Ngay!</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="featured-items" id="featured">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="section-heading">
+              <div class="line-dec"></div>
+              <h1>Sản phẩm mới nhất</h1>
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="owl-carousel owl-theme">
+              
+              <?php if(!empty($dssach)): ?>
+                <?php foreach($dssach as $s): ?>
+                  <a href="single-product.php?id=<?= $s['maQuanAo'] ?>">
+                    <div class="featured-item">
+                      <img  src="./hinh/<?= $s['hinhQuanAo'] ?>.jpg" alt="<?= $s['tenQuanAo'] ?>">
+                      <h4><?= $s['tenQuanAo'] ?></h4>
+                      <h6><?= number_format($s['giaQuanAo']) ?> VNĐ</h6>
+                    </div>
+                  </a>
+                <?php endforeach; ?>
+              <?php else: ?>
+                <p class="text-center">Hiện chưa có sản phẩm nào.</p>
+              <?php endif; ?>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="logo"><img src="assets/images/header-logo.png" alt=""></div>
+          </div>
+          <div class="col-md-12">
+            <div class="footer-menu">
+              <ul>
+                <?php foreach($dsloai as $l): ?>
+                    <li><a href="index.php?loai=<?= $l['maLoaiQuanAo'] ?>"><?= $l['tenLoaiQuanAo'] ?></a></li>
+                <?php endforeach; ?>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <script src="assets/js/custom.js"></script>
+    <script src="assets/js/owl.js"></script>
+  </body>
+</html>
