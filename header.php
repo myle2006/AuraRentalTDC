@@ -84,6 +84,12 @@ $current_page = basename($_SERVER['PHP_SELF']);
                             
                             <li><a class="dropdown-item fw-bold py-2" href="profile.php"><i class="fa fa-id-card me-2 text-muted"></i> Hồ sơ của tôi</a></li>
                             <li><a class="dropdown-item fw-bold py-2" href="my-orders.php"><i class="fa fa-shopping-cart me-2 text-muted"></i> Đơn hàng</a></li>
+                            <li>
+                                <a class="dropdown-item fw-bold py-2" href="chat.php">
+                                    <i class="fa fa-comments me-2 text-muted"></i> Hỗ trợ trực tuyến
+                                    <span class="badge bg-danger rounded-pill ms-1" id="chat-unread-badge" style="display:none;font-size:0.65rem"></span>
+                                </a>
+                            </li>
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item text-danger fw-bold py-2" href="logout.php"><i class="fa fa-sign-out-alt me-2"></i> Đăng xuất</a></li>
                         </ul>

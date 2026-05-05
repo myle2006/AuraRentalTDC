@@ -456,6 +456,22 @@ ALTER TABLE `quanao`
 --
 ALTER TABLE `quanao_variants`
   ADD CONSTRAINT `quanao_variants_ibfk_1` FOREIGN KEY (`maQuanAo`) REFERENCES `quanao` (`maQuanAo`) ON DELETE CASCADE;
+
+--
+-- Bảng tin nhắn chat giữa khách hàng và admin
+--
+CREATE TABLE IF NOT EXISTS `tin_nhan` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `tenDangNhap` VARCHAR(100) NOT NULL COMMENT 'Tên đăng nhập khách hàng (chủ hội thoại)',
+  `nguoiGui` VARCHAR(100) NOT NULL COMMENT 'Người gửi: tenDangNhap khách hoặc "admin"',
+  `noiDung` TEXT NOT NULL,
+  `thoiGian` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `daDoc` TINYINT(1) NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `idx_tenDangNhap` (`tenDangNhap`),
+  KEY `idx_thoiGian` (`thoiGian`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

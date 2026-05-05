@@ -123,5 +123,22 @@ $(document).ready(function() {
     if($('#cart-badge').length) {
         updateCartCount();
     }
+
+    // Cập nhật badge tin nhắn chưa đọc
+    function updateChatUnread() {
+        $.getJSON('ajax_chat.php?action=unread_count', function(res) {
+            var badge = $('#chat-unread-badge');
+            if (res && res.count > 0) {
+                badge.text(res.count).show();
+            } else {
+                badge.hide();
+            }
+        }).fail(function() {}); // Không báo lỗi khi chưa đăng nhập
+    }
+
+    if ($('#chat-unread-badge').length) {
+        updateChatUnread();
+        setInterval(updateChatUnread, 15000);
+    }
 });
 </script>

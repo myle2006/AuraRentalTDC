@@ -181,6 +181,15 @@ include_once "header.php"; // Nhúng Navbar trên cùng
         <a href="admin_users.php" class="sidebar-link <?= $current_admin_page == 'admin_users.php' ? 'active' : '' ?>" data-name="khach hang nguoi dung users">
             <i class="fa fa-user-circle"></i> Danh sách khách hàng
         </a>
+        <a href="admin_chat.php" class="sidebar-link <?= $current_admin_page == 'admin_chat.php' ? 'active' : '' ?>" data-name="tin nhan chat ho tro khach hang">
+            <i class="fa fa-comments"></i> Tin nhắn hỗ trợ
+            <?php
+                $db_chat = new Database();
+                $unread_chat = $db_chat->select("SELECT COUNT(*) as total FROM tin_nhan WHERE daDoc = 0 AND nguoiGui != 'admin'");
+                $unread_count = $unread_chat[0]['total'] ?? 0;
+                if ($unread_count > 0) echo '<span class="badge badge-danger badge-custom ml-auto">' . $unread_count . '</span>';
+            ?>
+        </a>
 
         <div class="mt-4 border-top pt-3">
             <a href="index.php" class="sidebar-link text-muted" data-name="ve trang chu home">

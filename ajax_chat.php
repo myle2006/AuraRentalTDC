@@ -5,6 +5,21 @@ header('Content-Type: application/json; charset=utf-8');
 require_once 'database.php';
 $db = new Database();
 
+// Tạo bảng tin_nhan nếu chưa tồn tại
+$db->getConn()->query("
+    CREATE TABLE IF NOT EXISTS `tin_nhan` (
+        `id` INT(11) NOT NULL AUTO_INCREMENT,
+        `tenDangNhap` VARCHAR(100) NOT NULL,
+        `nguoiGui` VARCHAR(100) NOT NULL,
+        `noiDung` TEXT NOT NULL,
+        `thoiGian` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        `daDoc` TINYINT(1) NOT NULL DEFAULT 0,
+        PRIMARY KEY (`id`),
+        KEY `idx_tenDangNhap` (`tenDangNhap`),
+        KEY `idx_thoiGian` (`thoiGian`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+");
+
 $action = $_GET['action'] ?? $_POST['action'] ?? '';
 $isAdmin = isset($_SESSION['user']['quyen']) && $_SESSION['user']['quyen'] === 'admin';
 $currentUser = $_SESSION['user']['tenDangNhap'] ?? null;
